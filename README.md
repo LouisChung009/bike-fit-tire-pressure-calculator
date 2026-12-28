@@ -21,7 +21,7 @@ python3 -m http.server 8000
 Open http://localhost:8000. To run the numerical tests (Node.js 18+):
 
 ```sh
-node --test tests/engine.test.js
+node --test tests/*.test.js
 ```
 
 The application may be hosted on any static HTTPS host. On iPhone, open it in Safari and select Share → Add to Home Screen. Other mobile browsers offer similar options where supported. The web application requires the host to be reachable; offline operation is not claimed.
@@ -49,3 +49,7 @@ The source contains no personal rider records, account identifiers, owner-specif
 ## License / 授權
 
 MIT for the original application code and original visual assets. See [LICENSE](LICENSE). Brand names, linked manufacturer documents, and third-party reference data are cited for informational purposes; their rights and terms remain with their respective owners. This project does not claim to relicense third-party source materials.
+
+## Languages / 多國語言
+
+International edition: Traditional Chinese (繁體中文), Simplified Chinese (简体中文), English, Japanese (日本語), German (Deutsch), and Spanish (Español). Use the language selector; the browser remembers your choice. Example direct links: `?lang=en`, `?lang=ja`, `?lang=de`, `?lang=es`, `?lang=zh-Hans` and `?lang=zh-Hant`. Language switching preserves settings and uses the same calculation engine. Translations reside in `i18n.js`; tests verify keys and locale resolution. `localized.js` is the shared international UI. `app.js` and `quick.js` are retained from the earlier release for reference, not executed by the international edition.
