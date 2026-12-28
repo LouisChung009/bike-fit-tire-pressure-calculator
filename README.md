@@ -1,8 +1,10 @@
-# VELO FIT
+# Bike Fit & Tire Pressure Calculator | VELO FIT
 
 [English](README.md) · [繁體中文](README.zh-Hant.md) · [简体中文](README.zh-Hans.md) · [日本語](README.ja.md) · [Deutsch](README.de.md) · [Español](README.es.md)
 
-A mobile-first, dependency-free bicycle fit and tire-pressure reference tool.
+Free, open-source bike fit calculator and bicycle tire pressure reference tool for road bikes, gravel bikes, mountain bikes (MTB), commuter and other bicycles. Estimate saddle height from inseam, check cockpit reach, compare stem length and angle, and look up starting tire pressure in PSI/bar by rider weight and tire size. Save multiple rider and bike profiles. Runs in a mobile browser with no account or dependencies.
+
+Read the guide in your language: [自行車設定與胎壓計算器](README.zh-Hant.md) · [自行车设置与胎压计算器](README.zh-Hans.md) · [自転車フィッティング・空気圧](README.ja.md) · [Fahrrad-Fitting und Reifendruck](README.de.md) · [Ajuste de bicicleta y presión](README.es.md).
 
 ## Features
 

@@ -1,8 +1,8 @@
-# VELO FIT
+# Calculadora de ajuste de bicicleta, altura del sillín y presión de neumáticos | VELO FIT
 
 [English](README.md) · [繁體中文](README.zh-Hant.md) · [简体中文](README.zh-Hans.md) · [日本語](README.ja.md) · [Deutsch](README.de.md) · [Español](README.es.md)
 
-Herramienta de referencia para el ajuste de bicicletas y la presión de neumáticos, pensada para móviles y sin dependencias adicionales.
+Calculadora gratuita y de código abierto para el ajuste de bicicletas (bike fitting) y valores de referencia de presión de neumáticos de carretera, gravel, montaña (MTB), urbanas y más. Estima la altura del sillín según la entrepierna, comprueba el alcance, compara la longitud y el ángulo de la potencia y consulta la presión (PSI/bar) por peso del ciclista y tamaño del neumático. Guarda varios perfiles de ciclista y bicicleta. Funciona en el navegador móvil sin cuenta ni dependencias.
 
 ## Funciones
 

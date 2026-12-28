@@ -1,8 +1,8 @@
-# VELO FIT
+# Fahrrad-Fitting, Sattelhöhen- und Reifendruck-Rechner | VELO FIT
 
 [English](README.md) · [繁體中文](README.zh-Hant.md) · [简体中文](README.zh-Hans.md) · [日本語](README.ja.md) · [Deutsch](README.de.md) · [Español](README.es.md)
 
-Ein für Smartphones optimiertes Fahrrad-Fitting- und Reifendruck-Referenzwerkzeug ohne zusätzliche Abhängigkeiten.
+Kostenloser Open-Source-Rechner für Bike-Fitting und Reifendruck-Referenzwerte bei Rennrad, Gravelbike, Mountainbike (MTB) und anderen Fahrrädern. Sattelhöhe aus der Schrittlänge abschätzen, Cockpit-Reichweite prüfen, Vorbaulänge und -winkel vergleichen sowie Reifendruck (PSI/bar) nach Fahrergewicht und Reifengröße nachschlagen. Mehrere Fahrer- und Fahrradprofile speichern. Läuft ohne Konto oder zusätzliche Abhängigkeiten im mobilen Browser.
 
 ## Funktionen
 

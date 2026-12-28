@@ -1,8 +1,8 @@
-# VELO FIT
+# 自行車設定、座墊高度與胎壓計算器｜VELO FIT
 
 [English](README.md) · [繁體中文](README.zh-Hant.md) · [简体中文](README.zh-Hans.md) · [日本語](README.ja.md) · [Deutsch](README.de.md) · [Español](README.es.md)
 
-手機優先、無需額外套件的自行車人體工學與胎壓參考工具。
+免費開源的自行車 Fitting（人車設定）與胎壓參考工具，適用公路車、礫石車、登山車（MTB）、通勤車等。輸入身高、跨高、手肘至指尖，估算座墊高度、檢查把手伸距、比較把立長度與角度；依騎士含裝備體重及輪胎尺寸查 PSI／bar 胎壓參考。可儲存多位騎士及多台自行車，手機瀏覽器即可使用，無須帳號或額外套件。
 
 ## 功能
 
