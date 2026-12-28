@@ -6,6 +6,7 @@ Herramienta de referencia para el ajuste de bicicletas y la presión de neumáti
 
 ## Funciones
 
+- **Perfiles de ciclista:** guardar y cambiar alias, medidas, peso con equipo y postura por separado de las bicicletas. Los perfiles nuevos guardan ajustes de bicicleta y los anteriores siguen siendo compatibles.
 - **Ajuste rápido:** valores iniciales de altura del sillín y alcance a partir de medidas corporales; presión orientativa según el neumático y el peso del ciclista.
 - **Ajuste detallado:** comparar longitud y ángulo de la potencia y espaciadores; introducir límites de neumático y llanta por separado para ambas ruedas.
 - **Mi garaje:** guardar y cargar varios perfiles de bicicletas en el navegador.

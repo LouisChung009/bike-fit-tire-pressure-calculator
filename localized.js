@@ -19,7 +19,7 @@
  putStr('velo_intl_migrated','1');
  let profiles=load('velo_public_profiles',[]);if(!Array.isArray(profiles))profiles=[];
  let lang=I.resolve(new URLSearchParams(location.search).get('lang')||getStr('velo_public_locale','')||navigator.language),view='fit',result='',profileName='',note='';
- const T=(k,v)=>I.t(lang,k,v), types=['road','endurance','gravel','hybrid','mtb','fold','kids','ebike'];
+ const T=(k,v)=>I.t(lang,k,v), riderStore=VeloRiders.create(localStorage,'velo_public_riders_v1'), types=['road','endurance','gravel','hybrid','mtb','fold','kids','ebike'];
  const val=k=>esc(state[k]), number=k=>String(state[k]??'').trim()===''?NaN:Number(state[k]), valid=(n,lo,hi)=>Number.isFinite(n)&&n>=lo&&n<=hi;
  const fmt=(n,d=1)=>Number(n.toFixed(d)).toLocaleString(lang,{maximumFractionDigits:d,useGrouping:false});
  const active=(b)=>b?' active':'';
@@ -77,7 +77,7 @@
  function render(){
    document.documentElement.lang=lang;$('language').value=lang;$('tagline').textContent=T('tagline');$('langLabel').textContent=T('language');document.title='VELO FIT · '+T('tagline');
    let body=view==='fit'?layoutFit():view==='pressure'?layoutPressure():view==='garage'?layoutGarage():layoutGuide();
-   $('root').innerHTML=`<div class="mode-switch"><button data-mode="quick" class="${active(mode==='quick')}" aria-pressed="${mode==='quick'}"><b>${T('quick')}</b><small>${T('quick_sub')}</small></button><button data-mode="detail" class="${active(mode==='detail')}" aria-pressed="${mode==='detail'}"><b>${T('detail')}</b><small>${T('detail_sub')}</small></button></div><nav class="locale-nav">${['fit','pressure','garage','guide'].map(v=>`<button data-view="${v}" class="${active(view===v)}" aria-selected="${view===v}">${T(v)}</button>`).join('')}</nav><div class="locale-intro"><div class="eyebrow">VELO FIT · INTERNATIONAL / 1.3</div><h2>${T(view)}</h2>${p('private','locale-meta')}${view==='fit'?p('intro','muted'):''}</div>${body}<footer>${p('safety','warning')}${T('install')}</footer>`;
+   $('root').innerHTML=`<div class="mode-switch"><button data-mode="quick" class="${active(mode==='quick')}" aria-pressed="${mode==='quick'}"><b>${T('quick')}</b><small>${T('quick_sub')}</small></button><button data-mode="detail" class="${active(mode==='detail')}" aria-pressed="${mode==='detail'}"><b>${T('detail')}</b><small>${T('detail_sub')}</small></button></div><nav class="locale-nav">${['fit','pressure','garage','guide'].map(v=>`<button data-view="${v}" class="${active(view===v)}" aria-selected="${view===v}">${T(v)}</button>`).join('')}</nav><div class="locale-intro"><div class="eyebrow">VELO FIT · INTERNATIONAL / 1.4</div><h2>${T(view)}</h2>${p('private','locale-meta')}${view==='fit'?p('intro','muted'):''}</div>${body}<footer>${p('safety','warning')}${T('install')}</footer>`;
    bind();
    if(result==='fit'&&view==='fit')calcFit();else if(result==='pressure'&&view==='pressure')calcPressure();else if(result==='stem'&&view==='fit'&&mode==='detail')calcStem();
  }
@@ -100,8 +100,8 @@
    if($('copyRear'))$('copyRear').onclick=()=>{if(!confirm(T('copy_confirm')))return;for(const k of ['width','rim','min','max','rimMax','manual'])state[k+'R']=state[k+'F'];saveDraft();result='';render()};
    if($('profileName'))$('profileName').oninput=e=>profileName=e.target.value;
    if($('notes'))$('notes').oninput=e=>note=e.target.value;
-   if($('saveProfile'))$('saveProfile').onclick=()=>{if(!profileName.trim()){alert(T('name_required'));return}const item={name:profileName.trim(),date:new Date().toISOString().slice(0,10),notes:note,state:{...state}};profiles.push(item);if(!put('velo_public_profiles',profiles)){profiles.pop();alert(T('storage_error'));return}profileName='';note='';render()};
-   document.querySelectorAll('[data-load]').forEach(e=>e.onclick=()=>{let u=profiles[Number(e.dataset.load)];state={...defaults,...u.state};profileName=u.name;note=u.notes||'';saveDraft();result='fit';view='fit';render()});
+   if($('saveProfile'))$('saveProfile').onclick=()=>{if(!profileName.trim()){alert(T('name_required'));return}const item={name:profileName.trim(),date:new Date().toISOString().slice(0,10),notes:note,state:Object.fromEntries(Object.entries(state).filter(([k])=>!VeloRiders.fields.includes(k)))};profiles.push(item);if(!put('velo_public_profiles',profiles)){profiles.pop();alert(T('storage_error'));return}profileName='';note='';render()};
+   document.querySelectorAll('[data-load]').forEach(e=>e.onclick=()=>{let u=profiles[Number(e.dataset.load)];state={...defaults,...u.state,...(riderStore.active()?.data||(Object.hasOwn(u.state,'height')?{}:VeloRiders.pick(state)))};profileName=u.name;note=u.notes||'';saveDraft();result='fit';view='fit';render()});
    document.querySelectorAll('[data-remove]').forEach(e=>e.onclick=()=>{if(!confirm(T('delete_confirm')))return;let i=Number(e.dataset.remove),copy=profiles.slice();copy.splice(i,1);if(!put('velo_public_profiles',copy)){alert(T('storage_error'));return}profiles=copy;render()});
    document.querySelectorAll('[data-type]').forEach(e=>e.onclick=()=>{state.type=e.dataset.type;saveDraft();setView('fit')});
  }
@@ -141,6 +141,8 @@
    }
    $('pressureResult').innerHTML=box(html+p('pressure_safe','warning'));saveDraft();
  }
- $('language').addEventListener('change',e=>{lang=I.resolve(e.target.value);putStr('velo_public_locale',lang);const url=new URL(location.href);url.searchParams.set('lang',lang);history.replaceState(null,'',url);render()});
+ $('language').addEventListener('change',e=>{lang=I.resolve(e.target.value);putStr('velo_public_locale',lang);const url=new URL(location.href);url.searchParams.set('lang',lang);history.replaceState(null,'',url);render();riderUI.render()});
+ const riderUI=VeloRiders.mount($('riderRoot'),riderStore,{read:()=>VeloRiders.pick(state),apply:data=>{Object.assign(state,VeloRiders.pick(data));saveDraft();result='';render()}},T);
+ if(riderStore.active())Object.assign(state,riderStore.active().data);
  saveDraft();render();
 })();

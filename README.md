@@ -6,6 +6,7 @@ A mobile-first, dependency-free bicycle fit and tire-pressure reference tool.
 
 ## Features
 
+- **Rider profiles:** save and switch nickname, body measurements, rider-plus-gear weight and posture separately from bike profiles. New bike profiles store bicycle settings, and existing bike profiles remain loadable.
 - **Quick setup:** saddle-height and cockpit starting points from rider measurements; tire-pressure reference from tire specifications and rider weight.
 - **Detailed setup:** compare stem length, angle and spacers; enter individual front/rear tire and rim limits.
 - **Bike garage:** save and load multiple bike profiles in your browser.

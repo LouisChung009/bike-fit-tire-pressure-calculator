@@ -6,6 +6,7 @@ Ein für Smartphones optimiertes Fahrrad-Fitting- und Reifendruck-Referenzwerkze
 
 ## Funktionen
 
+- **Fahrerprofile:** Name, Körpermaße, Gewicht mit Ausrüstung und Haltung getrennt von Fahrradprofilen speichern und wechseln. Neue Fahrradprofile speichern Fahrzeugdaten; alte Profile bleiben ladbar.
 - **Schnelleinstellung:** Startwerte für Sattelhöhe und Cockpit aus Körpermaßen; Reifendruckreferenz aus Reifenspezifikationen und Fahrergewicht.
 - **Detaileinstellung:** Vorbaulänge, Winkel und Spacer vergleichen; Reifen- und Felgengrenzen für Vorder- und Hinterrad getrennt eingeben.
 - **Meine Garage:** Mehrere Fahrradprofile im Browser speichern und laden.
